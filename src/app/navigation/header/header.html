@@ -1,0 +1,23 @@
+<mat-toolbar color="primary">
+    <div id="mobile-menu">
+        <a id="menu-a" mat-icon-button class="btn btn-danger" (click)="onToggleSidenav()"><mat-icon>menu</mat-icon></a>
+        <img class="logo" src="assets/logo/logo.jpg" alt="logo">
+    </div>
+    <div id="menu">
+        <img class="logo" src="assets/logo/logo.jpg" alt="logo">
+        <ul id="navigation-items">
+            @if(!isAuth){
+            <li><a mat-icon-button routerLink="/login" title="ورود به حساب کاربری"><mat-icon>login</mat-icon></a></li>
+            }
+            @if(!isAuth){
+            <li><a mat-icon-button routerLink="/signup" title="ثبت نام"><mat-icon>how_to_reg</mat-icon></a></li>
+            }
+            @if(isAuth){
+            <li><a mat-icon-button routerLink="/training" title="تمرین"><mat-icon>directions_run</mat-icon></a></li>
+            }
+            @if(isAuth){
+            <li><a mat-icon-button (click)="onLogoutUser()" title="خروج"><mat-icon>logout</mat-icon></a></li>
+            }
+        </ul>
+    </div>
+</mat-toolbar>

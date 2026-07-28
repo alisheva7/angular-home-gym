@@ -1,0 +1,30 @@
+<section id="login">
+    <form id="form" #form="ngForm" (ngSubmit)="onSubmit(form)">
+
+        <mat-form-field>
+            <input type="text" matInput placeholder="ایمیل" #emailInput="ngModel" ngModel id="email" name="email" email
+                required>
+            @if(emailInput.hasError('required')){
+            <mat-error>ایمیل نباید خالی باشد.</mat-error>
+            }
+            @if(!emailInput.hasError('required')){
+            <mat-error>ایمیل نامعتبر است.</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field hintLabel="پسورد حداقل باید ۶ کاراکتر باشد.">
+            <input type="text" placeholder="رمز عبور" matInput ngModel #password="ngModel" id="password" name="password"
+                password required minlength="6">
+            <mat-hint align="end"> {{password.value?.length || 0}} / 6</mat-hint>
+            <mat-error>پسورد حداقل باید ۶ کاراکتر باشد. دوباره سعی کنید.</mat-error>
+        </mat-form-field>
+
+        @if(!isLoading){
+        <button type="submit" mat-raised-button color="primary" [disabled]="form.invalid">ورود</button>
+        }
+        <hr>
+        @if(isLoading){
+        <mat-spinner></mat-spinner>
+        }
+    </form>
+</section>

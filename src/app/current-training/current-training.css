@@ -1,0 +1,14 @@
+section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+strong{
+    text-decoration: underline;
+    margin-bottom: 8px;
+}
+#current-training{
+    overflow: hidden;
+}

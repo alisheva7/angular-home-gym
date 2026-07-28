@@ -1,0 +1,16 @@
+#form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+#signup{
+    margin-top: 50px;
+}
+mat-form-field {
+    width: 300px;
+}
+button[type="submit"]{
+    margin-top: 20px;
+}

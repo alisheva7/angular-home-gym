@@ -1,0 +1,23 @@
+#new-training {
+    width: 500px;
+    margin: 30px auto;
+}
+
+mat-card-title {
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+.new-training-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Responsive */
+@media screen and (max-width:600px) {
+    #new-training{
+        width: 90%;
+    }
+}

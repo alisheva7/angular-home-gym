@@ -1,0 +1,7 @@
+<section id="current-training">
+    <mat-progress-spinner [value]="progress" mode="determinate"></mat-progress-spinner>
+    <h1>{{progress}} %</h1>
+    <strong>{{selectedExeTitle}}</strong>
+    <p>ادامه بده تو میتونی.</p>
+    <button mat-raised-button color="accent" (click)="onStop()">توقف</button>
+</section>

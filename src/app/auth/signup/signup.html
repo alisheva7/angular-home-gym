@@ -1,0 +1,40 @@
+<section id="signup">
+    <form id="form" #form="ngForm" (ngSubmit)="onSubmit(form)">
+
+        <mat-form-field>
+            <input #emailInput="ngModel" matInput type="text" name="email" id="email" placeholder="ایمیل" ngModel email
+                required>
+            @if(emailInput.hasError('required')){
+            <mat-error>ایمیل نباید خالی باشد.</mat-error>
+            }
+            @if(!emailInput.hasError('requred')){
+            <mat-error>ایمیل نامعتبر است.</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field hintLabel="رمز عبور باید حداقل ۶ کاراکتر باشد.">
+            <input type="text" matInput placeholder="رمز عبور" ngModel name="password" id="password" password required
+                minlength="6" #passwordInput="ngModel">
+            <mat-hint align="end">{{passwordInput.value?.length || 0}} / 6</mat-hint>
+            <mat-error>رمز عبور باید حداقل ۶ کاراکتر باشد. لطفا دوباره سعی کنید.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <input matInput [matDatepicker]="picker" placeholder="تاریخ تولد" ngModel name="birthday" required>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error>نوشتن تاریخ تولد الزامیست.</mat-error>
+        </mat-form-field>
+
+
+        <mat-checkbox ngModel name="agree" required color="primary">با <b>شرایط</b> سایت موافقم.</mat-checkbox>
+
+
+        @if(!isLoading){
+        <button type="submit" mat-raised-button color="primary" [disabled]="form.invalid">ثبت</button>
+        }
+        @if(isLoading){
+        <mat-spinner></mat-spinner>
+        }
+    </form>
+</section>

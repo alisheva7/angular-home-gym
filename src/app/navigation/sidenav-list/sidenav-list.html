@@ -1,0 +1,14 @@
+<mat-nav-list>
+    @if(!isAuth){
+    <a mat-list-item routerLink="login" (click)="onSidenavClose()">ورود</a>
+    }
+    @if(!isAuth){
+    <a mat-list-item routerLink="signup" (click)="onSidenavClose()">ثبت نام</a>
+    }
+    @if(isAuth){
+    <a mat-list-item routerLink="training" (click)="onSidenavClose()">تمرینات</a>
+    }
+    @if(isAuth){
+    <a mat-list-item (click)="onLogoutUser()">خروج</a>
+    }
+</mat-nav-list>

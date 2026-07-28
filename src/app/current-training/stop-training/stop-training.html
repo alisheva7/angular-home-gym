@@ -1,0 +1,10 @@
+<section id="stop-training">
+    <h1 mat-dialog-title>آیا از توقف تمرین اطمینان دارید؟</h1>
+    <mat-dialog-content>
+        <p>شما تا این لحظه {{passedData.progress}} درصد از تمرین خود را انجام داده اید.</p>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button matButton="filled" [mat-dialog-close]="true">بله</button>
+        <button matButton="filled" [mat-dialog-close]="false">خیر</button>
+    </mat-dialog-actions>
+</section>
